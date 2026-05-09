@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mitoshi AI — Respostas que cobrem todos os ângulos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#090909;
+  --bg2:#0e0e0e;
+  --bg3:#141414;
+  --line:rgba(255,255,255,0.07);
+  --line2:rgba(255,255,255,0.13);
+  --text:#f0f0f0;
+  --muted:#777;
+  --subtle:#333;
+  --accent:#7c6af7;
+  --accent-dim:rgba(124,106,247,0.1);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;border-bottom:1px solid var(--line);background:rgba(9,9,9,0.94);backdrop-filter:blur(10px)}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;letter-spacing:-.025em;color:var(--text)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.875rem;transition:color .15s}
+.nav-links a:hover{color:var(--text)}
+.btn-nav{background:var(--accent);border:none;color:#fff;padding:.45rem 1.1rem;border-radius:5px;font-family:'Inter',sans-serif;font-size:.875rem;font-weight:500;cursor:pointer;transition:opacity .15s}
+.btn-nav:hover{opacity:.85}
+
+/* HERO */
+#home{min-height:100vh;padding:7rem 2rem 5rem;max-width:1120px;margin:0 auto;display:flex;align-items:center}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;width:100%}
+.hero-eyebrow{font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem}
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.5rem,4.5vw,3.8rem);font-weight:800;line-height:1.08;letter-spacing:-.04em;color:var(--text);margin-bottom:1.5rem}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:.9375rem;color:var(--muted);line-height:1.8;max-width:380px;margin-bottom:2.5rem;font-weight:300}
+.btn-primary{display:inline-flex;align-items:center;gap:.4rem;background:var(--accent);color:#fff;border:none;padding:.7rem 1.5rem;border-radius:5px;font-family:'Inter',sans-serif;font-size:.875rem;font-weight:500;cursor:pointer;transition:opacity .15s}
+.btn-primary:hover{opacity:.87}
+.btn-ghost-sm{display:inline-flex;align-items:center;gap:.4rem;background:transparent;color:var(--muted);border:1px solid var(--line2);padding:.7rem 1.5rem;border-radius:5px;font-family:'Inter',sans-serif;font-size:.875rem;font-weight:400;cursor:pointer;transition:all .15s;margin-left:.625rem}
+.btn-ghost-sm:hover{color:var(--text);border-color:var(--subtle)}
+.hero-btns{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+
+/* CHAT PREVIEW */
+.chat-preview{background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.8125rem}
+.pv-bar{display:flex;align-items:center;gap:.5rem;padding:.65rem 1rem;border-bottom:1px solid var(--line);background:var(--bg3)}
+.pv-dot{width:7px;height:7px;border-radius:50%;background:var(--subtle)}
+.pv-lbl{color:var(--muted);font-size:.7rem;margin-left:.3rem}
+.pv-body{padding:1.25rem}
+.pvm{display:flex;gap:.55rem;margin-bottom:.875rem}
+.pvm:last-child{margin-bottom:0}
+.pva{width:22px;height:22px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:600}
+.pva.u{background:var(--accent-dim);color:var(--accent)}
+.pva.a{background:var(--bg3);border:1px solid var(--line);color:var(--muted)}
+.pvb{border-radius:7px;padding:.5rem .75rem;line-height:1.55;max-width:88%}
+.pvb.u{background:var(--accent-dim);border:1px solid rgba(124,106,247,0.18);color:var(--text)}
+.pvb.a{background:var(--bg3);border:1px solid var(--line);color:var(--text)}
+.pv-proc{background:rgba(255,255,255,0.02);border:1px solid var(--line);border-radius:7px;padding:.75rem;margin-bottom:.875rem;animation:fadeIn .5s .4s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.pp-row{display:flex;align-items:center;gap:.45rem;font-size:.7rem;color:var(--muted);padding:.15rem 0}
+.pp-row.ok{color:var(--text)}
+.pp-dot{width:5px;height:5px;border-radius:50%;background:var(--subtle);flex-shrink:0}
+.pp-row.ok .pp-dot{background:var(--accent)}
+.pp-footer{font-size:.65rem;color:var(--accent);margin-top:.4rem;font-weight:500}
+.pvm.resp{animation:fadeIn .5s .8s ease both;opacity:0}
+.pvm.meta{animation:fadeIn .5s 1s ease both;opacity:0}
+
+/* SECTIONS */
+section{padding:7rem 2rem;position:relative}
+.wrap{max-width:1120px;margin:0 auto}
+.s-label{font-size:.7rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.1rem}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:800;letter-spacing:-.035em;line-height:1.1;margin-bottom:.875rem}
+.s-sub{color:var(--muted);font-size:.9rem;max-width:440px;font-weight:300;line-height:1.75}
+
+/* HOW IT WORKS */
+#como{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:3.5rem}
+.step{padding:1.875rem;border-right:1px solid var(--line);transition:background .2s}
+.step:last-child{border-right:none}
+.step:hover{background:rgba(255,255,255,0.02)}
+.sn{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:var(--subtle);margin-bottom:1.1rem;line-height:1}
+.st{font-size:.875rem;font-weight:500;color:var(--text);margin-bottom:.4rem}
+.sd{font-size:.8rem;color:var(--muted);line-height:1.65;font-weight:300}
+.sc{display:inline-block;margin-top:.875rem;font-size:.7rem;color:var(--accent);background:var(--accent-dim);padding:.2rem .55rem;border-radius:3px;font-weight:500}
+
+/* VERSIONS */
+#versoes{border-bottom:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:3rem}
+.vcard{border:1px solid var(--line);border-radius:8px;padding:2.25rem;transition:border-color .2s}
+.vcard:hover{border-color:var(--line2)}
+.vtag{display:inline-block;font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-dim);padding:.2rem .55rem;border-radius:3px;margin-bottom:1.1rem}
+.vcard h3{font-family:'Syne',sans-serif;font-size:1.375rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.625rem}
+.vcard p{color:var(--muted);font-size:.8375rem;line-height:1.75;margin-bottom:1.375rem;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}
+.chip{font-size:.7rem;color:var(--muted);border:1px solid var(--line);padding:.2rem .55rem;border-radius:3px}
+
+/* PRICING */
+#pricing{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.plan{border:1px solid var(--line);border-radius:8px;padding:1.875rem;transition:border-color .2s}
+.plan:hover{border-color:var(--line2)}
+.plan.hot{border-color:rgba(124,106,247,0.3)}
+.pn{font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.875rem}
+.pp{font-family:'Syne',sans-serif;font-size:2.1rem;font-weight:800;letter-spacing:-.04em;margin-bottom:.2rem}
+.pp sup{font-size:.9rem;font-weight:400;opacity:.55}
+.pc{font-size:.8rem;color:var(--muted);margin-bottom:.625rem;font-weight:300}
+.pd{font-size:.8rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.65;font-weight:300}
+.pdiv{height:1px;background:var(--line);margin-bottom:1.375rem}
+.pf{list-style:none;margin-bottom:1.75rem}
+.pf li{font-size:.8375rem;color:var(--muted);padding:.35rem 0;display:flex;gap:.55rem;align-items:flex-start;border-bottom:1px solid var(--line)}
+.pf li:last-child{border-bottom:none}
+.pf li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--subtle);flex-shrink:0;margin-top:.55rem}
+.pf li.on{color:var(--text)}
+.pf li.on::before{background:var(--accent)}
+.pbtn{width:100%;padding:.65rem;border-radius:5px;font-family:'Inter',sans-serif;font-size:.875rem;font-weight:500;cursor:pointer;transition:all .15s}
+.pbtn-o{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.pbtn-o:hover{border-color:var(--line2);color:var(--text)}
+.pbtn-f{background:var(--accent);border:none;color:#fff}
+.pbtn-f:hover{opacity:.87}
+
+/* FOOTER */
+footer{padding:2.5rem 2rem;border-top:1px solid var(--line)}
+.fi{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.fl{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;letter-spacing:-.02em}
+footer p{font-size:.8rem;color:var(--muted);font-weight:300}
+
+/* ======= CHAT APP ======= */
+#ca{display:none;position:fixed;inset:0;z-index:200;background:var(--bg);flex-direction:column}
+#ca.on{display:flex}
+.ch{display:flex;align-items:center;justify-content:space-between;padding:.875rem 1.5rem;border-bottom:1px solid var(--line);background:var(--bg);flex-shrink:0}
+.cl{font-family:'Syne',sans-serif;font-weight:800;font-size:.9375rem;letter-spacing:-.025em}
+.vtabs{display:flex;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:5px;padding:2px}
+.vtab{padding:.35rem .875rem;font-size:.8125rem;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;border-radius:3px;transition:all .15s}
+.vtab.on{background:var(--accent);color:#fff}
+.cx{background:none;border:1px solid var(--line);color:var(--muted);width:32px;height:32px;border-radius:5px;cursor:pointer;font-size:.875rem;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.cx:hover{border-color:var(--line2);color:var(--text)}
+.cm{flex:1;overflow-y:auto;padding:1.75rem 1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.cm::-webkit-scrollbar{width:3px}
+.cm::-webkit-scrollbar-thumb{background:var(--subtle);border-radius:2px}
+.msg{display:flex;gap:.55rem;max-width:740px;animation:mi .25s ease}
+@keyframes mi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.msg.u{align-self:flex-end;flex-direction:row-reverse}
+.av{width:26px;height:26px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.6125rem;font-weight:600}
+.av.u{background:var(--accent-dim);color:var(--accent)}
+.av.a{background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
+.bub{border-radius:7px;padding:.7rem .9rem;font-size:.875rem;line-height:1.7;max-width:680px}
+.msg.u .bub{background:var(--accent-dim);border:1px solid rgba(124,106,247,0.2);color:var(--text)}
+.msg.ai .bub{background:var(--bg2);border:1px solid var(--line)}
+.prg{background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:.9rem 1.125rem;max-width:360px;align-self:center;animation:mi .25s ease}
+.prg-t{font-size:.65rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.pr{display:flex;align-items:center;gap:.45rem;font-size:.8rem;color:var(--muted);padding:.2rem 0;transition:color .2s}
+.pr.ok{color:var(--text)}
+.pr .pd2{width:5px;height:5px;border-radius:50%;background:var(--subtle);flex-shrink:0;transition:background .2s}
+.pr.ok .pd2{background:var(--accent)}
+.pr.cur .pd2{background:var(--accent);animation:bl .8s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.25}}
+.pb-wrap{height:2px;background:var(--subtle);border-radius:1px;margin-top:.75rem;overflow:hidden}
+.pb-bar{height:100%;background:var(--accent);transition:width .4s ease;border-radius:1px}
+.wlc{text-align:center;padding:4rem 1rem;max-width:340px;margin:auto}
+.wlc h3{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:var(--text);margin-bottom:.4rem}
+.wlc p{font-size:.875rem;color:var(--muted);line-height:1.7;font-weight:300}
+.cia{padding:.875rem 1.5rem;border-top:1px solid var(--line);flex-shrink:0}
+.iw{display:flex;gap:.45rem;max-width:740px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:.45rem .45rem .45rem .8rem;transition:border-color .15s}
+.iw:focus-within{border-color:rgba(124,106,247,0.4)}
+.ci2{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:'Inter',sans-serif;font-size:.875rem;resize:none;max-height:110px;line-height:1.55;padding-top:.1rem}
+.ci2::placeholder{color:var(--subtle)}
+.sb2{background:var(--accent);border:none;color:#fff;width:32px;height:32px;border-radius:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:opacity .15s;font-size:.875rem}
+.sb2:hover{opacity:.8}
+.sb2:disabled{opacity:.3;cursor:not-allowed}
+.hint{text-align:center;margin-top:.4rem;font-size:.7rem;color:var(--subtle);font-weight:300}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.rv.vis{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-right:none;border-bottom:1px solid var(--line)}
+  .step:nth-child(odd){border-right:1px solid var(--line)}
+  .step:nth-last-child(-n+2){border-bottom:none}
+  .vgrid,.pgrid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  nav{padding:0 1.25rem}
+  .nav-links{display:none}
+  section{padding:5rem 1.25rem}
+  #home{padding:6rem 1.25rem 4rem}
+  .steps{grid-template-columns:1fr}
+  .step:nth-child(odd){border-right:none}
+  .step{border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:none}
+  .fi{flex-direction:column;align-items:flex-start;gap:.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Mitoshi AI</div>
+  <ul class="nav-links">
+    <li><a href="#como">Como funciona</a></li>
+    <li><a href="#versoes">Versões</a></li>
+    <li><a href="#pricing">Preços</a></li>
+  </ul>
+  <button class="btn-nav" onclick="openChat()">Abrir chat</button>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1120px;margin:0 auto">
+<section id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Motor de 24 perspectivas</div>
+      <h1>Respostas que<br>não deixam<br><em>nada de fora.</em></h1>
+      <p class="hero-sub">Mitoshi AI reformula sua pergunta de 24 ângulos diferentes e sintetiza tudo em uma única resposta — completa, sem lacunas.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="openChat()">Começar agora →</button>
+        <button class="btn-ghost-sm" onclick="document.getElementById('como').scrollIntoView({behavior:'smooth'})">Como funciona</button>
+      </div>
+    </div>
+    <div class="chat-preview">
+      <div class="pv-bar">
+        <div class="pv-dot"></div><div class="pv-dot"></div><div class="pv-dot"></div>
+        <span class="pv-lbl">Mitoshi 1 — Analítico</span>
+      </div>
+      <div class="pv-body">
+        <div class="pvm">
+          <div class="pva u">EU</div>
+          <div class="pvb u">Como posso aprender programação do zero?</div>
+        </div>
+        <div class="pv-proc">
+          <div class="pp-row ok"><div class="pp-dot"></div>Pergunta original recebida</div>
+          <div class="pp-row ok"><div class="pp-dot"></div>23 variações geradas</div>
+          <div class="pp-row ok"><div class="pp-dot"></div>24 perspectivas processadas</div>
+          <div class="pp-footer">↗ Sintetizando resposta final...</div>
+        </div>
+        <div class="pvm resp">
+          <div class="pva a">M1</div>
+          <div class="pvb a">Para começar do zero, o caminho mais eficiente combina base lógica com prática imediata. Escolha Python — sintaxe clara, ecossistema amplo. Estruture em blocos de 2 semanas, alterne teoria e projetos pequenos, e priorize debugging como habilidade central...</div>
+        </div>
+        <div class="pvm meta">
+          <div class="pva a" style="opacity:0"></div>
+          <div style="font-size:.65rem;color:var(--muted)">24 perspectivas · Mitoshi 1 Analítico</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="como">
+  <div class="wrap">
+    <div class="rv">
+      <div class="s-label">Como funciona</div>
+      <h2>Cada pergunta, 24 ângulos.</h2>
+    </div>
+    <div class="steps rv" style="transition-delay:.1s">
+      <div class="step">
+        <div class="sn">01</div>
+        <div class="st">Você pergunta</div>
+        <div class="sd">Escreva sua dúvida normalmente. Sem formato especial — qualquer pergunta funciona.</div>
+        <div class="sc">1 pergunta</div>
+      </div>
+      <div class="step">
+        <div class="sn">02</div>
+        <div class="st">Geramos 23 variações</div>
+        <div class="sd">Mitoshi reescreve sua pergunta de 23 formas diferentes, explorando ângulos que você talvez não tenha considerado.</div>
+        <div class="sc">+ 23 variações</div>
+      </div>
+      <div class="step">
+        <div class="sn">03</div>
+        <div class="st">Processamos tudo</div>
+        <div class="sd">As 24 versões são analisadas juntas. A IA encontra padrões e contextos distribuídos entre elas.</div>
+        <div class="sc">= 24 perspectivas</div>
+      </div>
+      <div class="step">
+        <div class="sn">04</div>
+        <div class="st">Resposta sem lacunas</div>
+        <div class="sd">Uma resposta consolidada, mais completa do que qualquer prompt direto poderia gerar.</div>
+        <div class="sc">↗ resposta completa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERSIONS -->
+<section id="versoes" style="border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="rv">
+      <div class="s-label">Versões</div>
+      <h2>Mitoshi 1 e Mitoshi 2.</h2>
+      <p class="s-sub" style="margin-top:.625rem">Dois modos distintos, cada um otimizado para um tipo diferente de raciocínio.</p>
+    </div>
+    <div class="vgrid rv" style="transition-delay:.1s">
+      <div class="vcard">
+        <div class="vtag">Mitoshi 1</div>
+        <h3>Analítico</h3>
+        <p>Para pesquisa técnica, código, dados e qualquer questão que exige precisão. Gera variações lógicas e científicas da sua pergunta.</p>
+        <div class="chips">
+          <span class="chip">Análise técnica</span><span class="chip">Código</span>
+          <span class="chip">Dados</span><span class="chip">Pesquisa</span><span class="chip">Matemática</span>
+        </div>
+      </div>
+      <div class="vcard">
+        <div class="vtag">Mitoshi 2</div>
+        <h3>Criativo</h3>
+        <p>Para escrita, estratégia, brainstorming e qualquer questão que se beneficia de pensamento lateral e conexões inesperadas.</p>
+        <div class="chips">
+          <span class="chip">Copywriting</span><span class="chip">Estratégia</span>
+          <span class="chip">Brainstorming</span><span class="chip">Negócios</span><span class="chip">Criatividade</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="rv">
+      <div class="s-label">Planos</div>
+      <h2>Simples assim.</h2>
+    </div>
+    <div class="pgrid rv" style="transition-delay:.1s">
+      <div class="plan">
+        <div class="pn">Free</div>
+        <div class="pp">R$0</div>
+        <div class="pc">para sempre</div>
+        <div class="pd">Para experimentar o motor de 24 perspectivas sem compromisso.</div>
+        <div class="pdiv"></div>
+        <ul class="pf">
+          <li class="on">20 conversas por dia</li>
+          <li class="on">Mitoshi 1 (Analítico)</li>
+          <li class="on">Histórico de 7 dias</li>
+          <li>Mitoshi 2 (Criativo)</li>
+          <li>API Access</li>
+        </ul>
+        <button class="pbtn pbtn-o" onclick="openChat()">Começar grátis</button>
+      </div>
+      <div class="plan hot">
+        <div class="pn">Pro</div>
+        <div class="pp"><sup>R$</sup>49</div>
+        <div class="pc">por mês</div>
+        <div class="pd">Para profissionais que precisam de profundidade em cada resposta.</div>
+        <div class="pdiv"></div>
+        <ul class="pf">
+          <li class="on">Conversas ilimitadas</li>
+          <li class="on">Mitoshi 1 + Mitoshi 2</li>
+          <li class="on">Histórico completo</li>
+          <li class="on">API Access</li>
+          <li class="on">Prioridade na fila</li>
+        </ul>
+        <button class="pbtn pbtn-f" onclick="openChat()">Assinar Pro</button>
+      </div>
+      <div class="plan">
+        <div class="pn">Enterprise</div>
+        <div class="pp" style="font-size:1.625rem">Custom</div>
+        <div class="pc">&nbsp;</div>
+        <div class="pd">Para equipes que precisam de escala, compliance e suporte dedicado.</div>
+        <div class="pdiv"></div>
+        <ul class="pf">
+          <li class="on">Tudo do Pro</li>
+          <li class="on">SSO & Compliance</li>
+          <li class="on">SLA garantido</li>
+          <li class="on">Onboarding dedicado</li>
+          <li class="on">Suporte 24/7</li>
+        </ul>
+        <button class="pbtn pbtn-o">Falar com vendas</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fi">
+    <div class="fl">Mitoshi AI</div>
+    <p>© 2025 Mitoshi AI. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<!-- ======= CHAT APP ======= -->
+<div id="ca">
+  <div class="ch">
+    <div style="display:flex;align-items:center;gap:.875rem">
+      <div class="cl">Mitoshi AI</div>
+      <div class="vtabs">
+        <button class="vtab on" id="t1" onclick="sv(1)">Mitoshi 1</button>
+        <button class="vtab" id="t2" onclick="sv(2)">Mitoshi 2</button>
+      </div>
+    </div>
+    <button class="cx" onclick="closeChat()">✕</button>
+  </div>
+  <div class="cm" id="msgs">
+    <div class="wlc" id="wlc">
+      <h3>Mitoshi AI</h3>
+      <p>Faça qualquer pergunta. Vou gerar 24 variações para te dar a resposta mais completa possível.</p>
+    </div>
+  </div>
+  <div class="cia">
+    <div class="iw">
+      <textarea class="ci2" id="ci" placeholder="Faça sua pergunta..." rows="1" onkeydown="hk(event)" oninput="ar(this)"></textarea>
+      <button class="sb2" id="sb" onclick="send()">↑</button>
+    </div>
+    <div class="hint" id="hint">Mitoshi 1 · Analítico · 24 perspectivas por resposta</div>
+  </div>
+</div>
+
+<script>
+const KEY="AIzaSyAGZGpP-zV9D3S1i44UMwZvTdhyBvobcjo";
+const GURL=`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${KEY}`;
+let ver=1,busy=false;
+
+function openChat(){document.getElementById('ca').classList.add('on');document.body.style.overflow='hidden'}
+function closeChat(){document.getElementById('ca').classList.remove('on');document.body.style.overflow=''}
+function sv(v){
+  ver=v;
+  document.getElementById('t1').classList.toggle('on',v===1);
+  document.getElementById('t2').classList.toggle('on',v===2);
+  document.getElementById('hint').textContent=v===1?'Mitoshi 1 · Analítico · 24 perspectivas por resposta':'Mitoshi 2 · Criativo · 24 perspectivas por resposta';
+}
+function ar(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px'}
+function hk(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}}
+
+async function gem(p){
+  const r=await fetch(GURL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:p}]}]})});
+  const d=await r.json();
+  if(!d.candidates?.[0])throw new Error('Sem resposta da API');
+  return d.candidates[0].content.parts[0].text;
+}
+
+function addMsg(role,html){
+  const w=document.getElementById('wlc');if(w)w.remove();
+  const m=document.getElementById('msgs');
+  const d=document.createElement('div');
+  d.className='msg '+(role==='user'?'u':'ai');
+  d.innerHTML=`<div class="av ${role==='user'?'u':'a'}">${role==='user'?'EU':'M'+ver}</div><div class="bub">${html}</div>`;
+  m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+
+function showPrg(){
+  const m=document.getElementById('msgs');
+  const b=document.createElement('div');b.className='prg';b.id='pb';
+  b.innerHTML=`<div class="prg-t">Processando — Mitoshi ${ver}</div>
+    <div class="pr" id="r0"><div class="pd2"></div>Recebendo pergunta</div>
+    <div class="pr" id="r1"><div class="pd2"></div>Gerando 23 variações</div>
+    <div class="pr" id="r2"><div class="pd2"></div>Analisando 24 perspectivas</div>
+    <div class="pr" id="r3"><div class="pd2"></div>Sintetizando resposta</div>
+    <div class="pb-wrap"><div class="pb-bar" id="pbb" style="width:0"></div></div>`;
+  m.appendChild(b);m.scrollTop=m.scrollHeight;
+}
+function upPrg(i){
+  for(let k=0;k<4;k++){const e=document.getElementById('r'+k);if(!e)continue;e.classList.remove('ok','cur');if(k<i)e.classList.add('ok');if(k===i)e.classList.add('cur')}
+  const pb=document.getElementById('pbb');if(pb)pb.style.width=Math.round((i/3)*100)+'%';
+  document.getElementById('msgs').scrollTop=document.getElementById('msgs').scrollHeight;
+}
+function rmPrg(){const p=document.getElementById('pb');if(p)p.remove()}
+
+async function send(){
+  if(busy)return;
+  const ci=document.getElementById('ci');const t=ci.value.trim();if(!t)return;
+  busy=true;document.getElementById('sb').disabled=true;ci.value='';ci.style.height='auto';
+  addMsg('user',t);showPrg();
+  try{
+    upPrg(0);await new Promise(r=>setTimeout(r,250));
+    upPrg(1);
+    const vp=ver===1
+      ?`O usuário enviou: "${t}"\n\nGere EXATAMENTE 23 reformulações analíticas desta mensagem — perspectivas técnicas, lógicas e científicas, mesmo sentido.\nRetorne APENAS as 23 perguntas numeradas de 1 a 23. Nada mais.`
+      :`O usuário enviou: "${t}"\n\nGere EXATAMENTE 23 reformulações criativas desta mensagem — perspectivas narrativas, estratégicas e inovadoras, mesmo sentido.\nRetorne APENAS as 23 perguntas numeradas de 1 a 23. Nada mais.`;
+    const raw=await gem(vp);
+    const vars=raw.split('\n').filter(l=>/^\d+[\.\)]/.test(l.trim())).map(l=>l.replace(/^\d+[\.\)]\s*/,'').trim()).filter(l=>l.length>3).slice(0,23);
+    upPrg(2);
+    const ap=`${ver===1?'Você é Mitoshi 1, uma IA analítica precisa e detalhada.':'Você é Mitoshi 2, uma IA criativa, estratégica e expansiva.'}\n\nVocê recebeu ${vars.length+1} variações da mesma pergunta.\n\nOriginal: "${t}"\n\nVariações:\n${vars.map((v,i)=>`${i+1}. ${v}`).join('\n')}\n\nCom base em todas estas ${vars.length+1} perspectivas, forneça uma resposta completa, profunda e bem estruturada, sem lacunas.`;
+    upPrg(3);
+    const ans=await gem(ap);
+    rmPrg();
+    const fmt=ans.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/^### (.*)/gm,'<div style="font-size:.8375rem;font-weight:600;color:var(--text);margin:.875rem 0 .3rem">$1</div>').replace(/^## (.*)/gm,'<div style="font-size:.9rem;font-weight:600;color:var(--text);margin:1rem 0 .35rem">$1</div>').replace(/\n\n/g,'<br><br>').replace(/\n/g,'<br>');
+    const ftr=`<div style="margin-top:.625rem;padding-top:.5rem;border-top:1px solid var(--line);font-size:.7rem;color:var(--muted)">${vars.length+1} perspectivas · Mitoshi ${ver} ${ver===1?'Analítico':'Criativo'}</div>`;
+    addMsg('ai',fmt+ftr);
+  }catch(e){
+    rmPrg();addMsg('ai',`<span style="color:#e77">Erro: ${e.message}</span>`);
+  }
+  busy=false;document.getElementById('sb').disabled=false;
+}
+
+// Scroll reveal
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
